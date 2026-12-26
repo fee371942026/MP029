@@ -7,6 +7,7 @@ from csv_generator import all_bay_ids
 dt_format = '%Y-%m-%d %H:%M'
 seed=2026
 
+# Detection of impossible events and seperation
 def detect_imp(filecsv: 'str'):
     valid_events = []
     invalid_events = []
@@ -52,6 +53,7 @@ def detect_imp(filecsv: 'str'):
 
     return valid_events, invalid_events, repeat_event, events_by_bay
 
+#Grouping events by bays, identifying full stays and unpaired events with stay analysis
 def analyse_stays(events_by_bay):
     stays = []
     unpaired_arrivals = []
@@ -87,6 +89,7 @@ def analyse_stays(events_by_bay):
 
     return stays, unpaired_arrivals, unpaired_departures, event_dates
 
+# Summarising stays by bay with total, average and longest stay durations
 def summarise_stays(stays):
     durations_by_bay = {}
     for stay in stays:
@@ -105,6 +108,7 @@ def summarise_stays(stays):
 
     return summary
 
+# Calculating hourly occupancy percentages and identifying the busiest hour throughout the period
 def hourly_occupancy(stays, event_dates):
     if not event_dates:
         print('No valid event dates')
@@ -130,7 +134,7 @@ def hourly_occupancy(stays, event_dates):
 
     return occupied_by_hour, pctg_hourly_occ, busiest_hour
 
-
+# Graphing the hourly occupancy percentages
 def graph_occupancy(pctg_hourly_occ):
     if not pctg_hourly_occ:
         print('No occupancy data to plot')
@@ -158,6 +162,7 @@ def graph_occupancy(pctg_hourly_occ):
     plt.show()
     plt.close()
 
+#Calling defined functions and printing results to python terminal
 def main(csv_path='events.csv'):
     path = Path(csv_path)
     if not path.is_file():
